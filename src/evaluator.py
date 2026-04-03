@@ -69,7 +69,7 @@ def faithfulness_score(context: str, response: str) -> float:
     return token_overlap_score(context, response)
 
 def evaluate_response(question: str, expected: str, context: str, response: str) -> dict:
-    """Run all eval metrics on a single response."""
+    """Run all eval metrics on a single response using semantic similarity."""
     if not response or len(response.strip()) < 10:
         return {
             "relevance": 0.0,
@@ -79,12 +79,28 @@ def evaluate_response(question: str, expected: str, context: str, response: str)
             "overall": 0.0
         }
     
-    relevance = relevance_score(question, response)
-    completeness = completeness_score(expected, response)
-    faithfulness = faithfulness_score(context, response)
-    groundedness = sequence_similarity(expected, response)
+    try:
+        from sentence_transformers import SentenceTransformer, util
+        model = SentenceTransformer("all-MiniLM-L6-v2")
+        
+        # Semantic similarity scores (0-1)
+        resp_emb = model.encode(response, convert_to_tensor=True)
+        exp_emb = model.encode(expected, convert_to_tensor=True)
+        ctx_emb = model.encode(context, convert_to_tensor=True)
+        q_emb = model.encode(question, convert_to_tensor=True)
+        
+        groundedness = float(util.cos_sim(resp_emb, exp_emb)[0][0])
+        faithfulness = float(util.cos_sim(resp_emb, ctx_emb)[0][0])
+        relevance = float(util.cos_sim(resp_emb, q_emb)[0][0])
+        completeness = (groundedness + faithfulness) / 2
+        
+    except Exception:
+        # Fallback to lexical if sentence-transformers fails
+        relevance = relevance_score(question, response)
+        completeness = completeness_score(expected, response)
+        faithfulness = faithfulness_score(context, response)
+        groundedness = sequence_similarity(expected, response)
     
-    # Weighted overall score
     overall = round(
         (relevance * 0.3) +
         (completeness * 0.3) +
@@ -94,10 +110,10 @@ def evaluate_response(question: str, expected: str, context: str, response: str)
     )
     
     return {
-        "relevance": relevance,
-        "completeness": completeness,
-        "faithfulness": faithfulness,
-        "groundedness": groundedness,
+        "relevance": round(relevance, 3),
+        "completeness": round(completeness, 3),
+        "faithfulness": round(faithfulness, 3),
+        "groundedness": round(groundedness, 3),
         "overall": overall
     }
 
