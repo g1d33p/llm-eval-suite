@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "question": "What is retrieval-augmented generation (RAG)?",
+    "expected_answer": "RAG is a technique that combines information retrieval with text generation. It retrieves relevant documents from a knowledge base and uses them as context for an LLM to generate grounded, accurate responses.",
+    "context": "RAG stands for Retrieval-Augmented Generation. It is an AI framework that retrieves relevant documents from an external knowledge base before generating a response, ensuring outputs are grounded in factual information rather than relying solely on the model's training data.",
+    "category": "technical"
+  },
+  {
+    "id": 2,
+    "question": "What is the difference between precision and recall in machine learning?",
+    "expected_answer": "Precision measures the proportion of positive predictions that are actually correct. Recall measures the proportion of actual positives that were correctly identified. There is often a trade-off between the two.",
+    "context": "Precision is calculated as true positives divided by true positives plus false positives. Recall is calculated as true positives divided by true positives plus false negatives. F1 score is the harmonic mean of precision and recall.",
+    "category": "technical"
+  },
+  {
+    "id": 3,
+    "question": "What is model drift and why does it matter?",
+    "expected_answer": "Model drift occurs when a model's performance degrades over time because the real-world data distribution changes from what the model was trained on. It matters because it silently degrades product quality without obvious errors.",
+    "context": "Model drift, also called data drift or concept drift, happens when the statistical properties of the input data change over time, causing the model's predictions to become less accurate. Regular monitoring and retraining are needed to address drift.",
+    "category": "technical"
+  },
+  {
+    "id": 4,
+    "question": "Explain the transformer architecture in simple terms.",
+    "expected_answer": "A transformer is a neural network architecture that uses attention mechanisms to process all parts of an input simultaneously rather than sequentially. It weighs the importance of different words relative to each other to understand context.",
+    "context": "The transformer architecture, introduced in the paper Attention Is All You Need, uses self-attention mechanisms to process sequences in parallel. It consists of encoder and decoder blocks with multi-head attention layers and feed-forward networks.",
+    "category": "technical"
+  },
+  {
+    "id": 5,
+    "question": "What is a vector database and when would you use one?",
+    "expected_answer": "A vector database stores high-dimensional vector embeddings and enables fast similarity search. You would use one when building RAG systems, semantic search, recommendation engines, or any application needing to find similar items by meaning rather than exact match.",
+    "context": "Vector databases like ChromaDB, Pinecone, and Weaviate store embeddings as vectors and support approximate nearest neighbor search. They are essential for semantic search and retrieval-augmented generation systems.",
+    "category": "technical"
+  },
+  {
+    "id": 6,
+    "question": "What are the main risks of deploying LLMs in production?",
+    "expected_answer": "Key risks include hallucination (generating false information), prompt injection attacks, bias in outputs, unpredictable latency, high costs at scale, and lack of explainability. Each requires specific mitigation strategies.",
+    "context": "Production LLM risks include hallucination, where models generate plausible but incorrect information. Other risks are jailbreaking, prompt injection, output toxicity, regulatory compliance issues, data privacy concerns, and cost unpredictability.",
+    "category": "product"
+  },
+  {
+    "id": 7,
+    "question": "What is prompt engineering and why is it important?",
+    "expected_answer": "Prompt engineering is the practice of designing and optimizing input prompts to get better outputs from LLMs. It matters because small changes in how you phrase a prompt can dramatically change the quality, accuracy, and format of the response.",
+    "context": "Prompt engineering involves crafting instructions, examples, and context to guide LLM behavior. Techniques include zero-shot prompting, few-shot prompting, chain-of-thought prompting, and system prompt design.",
+    "category": "product"
+  },
+  {
+    "id": 8,
+    "question": "How would you measure the success of an AI product feature?",
+    "expected_answer": "Success metrics for AI features include task completion rate, user satisfaction scores, accuracy or error rate, latency, cost per query, adoption rate, and business impact metrics like revenue or support ticket deflection.",
+    "context": "AI product success metrics span technical quality (accuracy, latency, hallucination rate), user experience (satisfaction, task success rate), and business outcomes (cost savings, revenue impact, adoption). A balanced scorecard approach is recommended.",
+    "category": "product"
+  },
+  {
+    "id": 9,
+    "question": "What is the role of human-in-the-loop in AI systems?",
+    "expected_answer": "Human-in-the-loop (HITL) keeps humans involved in AI decision-making for high-stakes or low-confidence outputs. It improves safety and accuracy by having humans review, correct, or approve AI decisions before they take effect.",
+    "context": "HITL systems route uncertain or critical AI decisions to human reviewers. This is common in healthcare, legal, and financial applications. Human feedback is also used to continuously improve model performance through reinforcement learning from human feedback (RLHF).",
+    "category": "product"
+  },
+  {
+    "id": 10,
+    "question": "What is the difference between fine-tuning and RAG for grounding LLM responses?",
+    "expected_answer": "Fine-tuning trains the model on domain-specific data to bake in knowledge, while RAG retrieves relevant documents at inference time. RAG is cheaper, easier to update, and more transparent. Fine-tuning is better for style and format adaptation.",
+    "context": "Fine-tuning modifies model weights using domain-specific training data. RAG keeps the base model frozen and retrieves context dynamically. RAG is generally preferred for factual grounding because it is cheaper to update and provides source citations.",
+    "category": "technical"
+  }
+]
