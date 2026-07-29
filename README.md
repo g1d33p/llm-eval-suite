@@ -109,7 +109,7 @@ Dashboard has 4 tabs:
 llm-eval-suite/
 ├── README.md               ← You are here
 ├── requirements.txt        ← All dependencies
-├── .env                    ← Your API keys (never commit this)
+├── .env                    ← Your API keys
 ├── run.py                  ← Single entry point
 ├── data/
 │   ├── golden_set.json     ← 10 test Q&A pairs
