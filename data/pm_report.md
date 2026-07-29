@@ -92,8 +92,8 @@ This report evaluates **2 LLM models** across quality, bias, cost, and latency d
 ## 4. PM Recommendations
 
 - **Model selection:** Use `ollama/llama3.1` for production — highest overall quality score.
-- **Cost optimization:** `ollama/llama3.1` runs at $0 cost (local) — consider for high-volume or latency-sensitive workloads.
-- **Cost optimization:** `ollama/mistral` runs at $0 cost (local) — consider for high-volume or latency-sensitive workloads.
+- **Cost optimization:** `ollama/llama3.1` runs at $0 cost (local) — (As these are free models. Should work with commercial models as well)
+- **Cost optimization:** `ollama/mistral` runs at $0 cost (local) — (Similar to llama, free model)
 - **Monitoring:** Set up weekly eval runs to track model drift — flag if overall quality drops >10%.
 - **Human-in-the-loop:** Route responses scoring below 0.4 overall quality to human review queue.
 
