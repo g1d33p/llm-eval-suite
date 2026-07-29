@@ -159,17 +159,6 @@ Check available models: ollama list
 Update OLLAMA_MODEL in .env to match your model name exactly
 ```
 
----
-
-## How to Present This in Interviews
-
-**What you built:** An end-to-end LLM evaluation suite that benchmarks model quality, detects demographic bias, runs statistically significant A/B prompt tests, and generates PM recommendations — deployed with a live Streamlit dashboard.
-
-**Key metrics to highlight:**
-- Evaluated X models across Y quality dimensions
-- Detected parity gaps across Z demographic test scenarios
-- Identified statistically significant prompt improvements of X%
-- Recommended model reduced cost by X% while maintaining quality threshold
 
 ---
 
